@@ -34,3 +34,21 @@ export default {
     return new Response("WhatsApp Omnipotent Bot API");
   }
 };
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+
+    if (url.pathname === "/health") {
+      return Response.json({
+        status: "online",
+        name: "WhatsApp Omnipotent Bot",
+        platform: "Cloudflare Workers"
+      });
+    }
+
+    return Response.json({
+      message: "WhatsApp Omnipotent Bot API",
+      status: "ready"
+    });
+  }
+};
